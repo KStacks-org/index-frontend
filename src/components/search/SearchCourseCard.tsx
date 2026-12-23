@@ -22,7 +22,7 @@ export function SearchCourseCard({ course }: SearchCourseCardProps) {
 					<div className="flex-1 min-w-0">
 						<div className="hidden sm:flex sm:flex-wrap items-center gap-2 mb-2">
 							<Badge variant="outline" className="font-mono">
-								{course.subject} {course.courseCode}
+								{course.courseCode} {course.courseNumber}
 							</Badge>
 							<Badge variant="secondary">{course.credits} Credits</Badge>
 							<span className="text-xs text-muted-foreground uppercase tracking-wider font-bold ml-1">
@@ -46,7 +46,7 @@ export function SearchCourseCard({ course }: SearchCourseCardProps) {
 										variant="outline"
 										className="block sm:hidden font-mono"
 									>
-										{course.subject} {course.courseCode}
+										{course.courseCode} {course.courseNumber}
 									</Badge>
 								</div>
 								<Badge variant="outline" className="block md:hidden min-w-14">
