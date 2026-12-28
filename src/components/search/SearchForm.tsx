@@ -91,6 +91,7 @@ export function SearchForm({
   const handleSearch = (e?: FormEvent) => {
     e?.preventDefault();
 
+    const raw = creditsFilter.trim();
     const searchParams: Record<string, any> = {
       termCode: termCode,
       q: query || undefined,
@@ -101,7 +102,7 @@ export function SearchForm({
       endTime: endTimeFilter || undefined,
       section: sectionFilter || undefined,
       // Number, so the router writes credits=3 rather than credits="3"
-      credits: creditsFilter.trim() ? Number(creditsFilter) : undefined,
+      credits: /^\d+$/.test(raw) ? Number(raw) : undefined,
       gender: genderFilter === "all" ? undefined : genderFilter || undefined,
       branch: branchFilter === "all" ? undefined : branchFilter || undefined,
       page: 1,
