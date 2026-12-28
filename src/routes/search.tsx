@@ -17,6 +17,7 @@ interface CourseSearchSchema {
   startTime?: string;
   endTime?: string;
   section?: string;
+  credits?: number;
   termCode?: string;
   page?: number;
 }
@@ -31,6 +32,9 @@ export const Route = createFileRoute("/search")({
       startTime: (search.startTime as string) || "",
       endTime: (search.endTime as string) || "",
       section: (search.section as string) || "",
+      credits: /^\d+$/.test(String(search.credits))
+        ? Number(search.credits)
+        : undefined,
       termCode: (search.termCode as string) || "202702",
       page: Number(search.page) || 1,
     };

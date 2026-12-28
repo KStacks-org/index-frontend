@@ -31,6 +31,7 @@ export interface SearchParams {
 	level?: string;
 	crn?: string;
 	section?: string;
+	credits?: number;
 	branch?: string;
 	gender?: string;
 }
