@@ -79,6 +79,9 @@ export function SearchForm({
   const [creditsFilter, setCreditsFilter] = useState(
     String(initialValues?.credits ?? ""),
   );
+  const [locationFilter, setLocationFilter] = useState(
+    initialValues?.location || "",
+  );
   const [genderFilter, setGenderFilter] = useState(initialValues?.gender || "");
   const [branchFilter, setBranchFilter] = useState(initialValues?.branch || "");
 
@@ -103,6 +106,7 @@ export function SearchForm({
       section: sectionFilter || undefined,
       // Number, so the router writes credits=3 rather than credits="3"
       credits: /^\d+$/.test(raw) ? Number(raw) : undefined,
+      location: locationFilter.trim() || undefined,
       gender: genderFilter === "all" ? undefined : genderFilter || undefined,
       branch: branchFilter === "all" ? undefined : branchFilter || undefined,
       page: 1,
@@ -131,6 +135,7 @@ export function SearchForm({
     setEndTimeFilter("");
     setSectionFilter("");
     setCreditsFilter("");
+    setLocationFilter("");
     setGenderFilter("");
     setBranchFilter("");
   };
@@ -289,6 +294,19 @@ export function SearchForm({
           placeholder="e.g. 3"
           value={creditsFilter}
           onChange={(e) => setCreditsFilter(e.target.value)}
+        />
+      </div>
+
+      {/* Location */}
+      <div className="space-y-1.5">
+        <Label className="text-xs font-medium text-muted-foreground">
+          Location
+        </Label>
+        <Input
+          className="h-9 bg-background"
+          placeholder="Room or building..."
+          value={locationFilter}
+          onChange={(e) => setLocationFilter(e.target.value)}
         />
       </div>
     </>
