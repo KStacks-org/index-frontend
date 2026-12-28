@@ -18,6 +18,7 @@ interface CourseSearchSchema {
   endTime?: string;
   section?: string;
   credits?: number;
+  location?: string;
   termCode?: string;
   page?: number;
 }
@@ -35,6 +36,9 @@ export const Route = createFileRoute("/search")({
       credits: /^\d+$/.test(String(search.credits))
         ? Number(search.credits)
         : undefined,
+      // The router parses location=101 as a number; the form needs a string.
+      // Undefined (not "") keeps an empty location out of the URL.
+      location: String(search.location || "") || undefined,
       termCode: (search.termCode as string) || "202702",
       page: Number(search.page) || 1,
     };
